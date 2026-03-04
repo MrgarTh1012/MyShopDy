@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyson Shop | Эстетика технологий</title>
+    <style>
+        /* ОСНОВНЫЕ ПЕРЕМЕННЫЕ И НАСТРОЙКИ */
+        :root {
+            --accent-pink: #ff8fa3;
+            --soft-gold: #d4af37;
+            --dyson-black: #121212;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            background: radial-gradient(circle at top right, #fff5f7, #fdfbfb);
+            color: var(--dyson-black);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* АНИМАЦИИ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(30px, 30px); }
+        }
+
+        /* ШАПКА САЙТА */
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 200;
+            letter-spacing: 12px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-top: 20px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* КОНТЕЙНЕР С КАРТОЧКАМИ КАТЕГОРИЙ */
+        .container {
+            max-width: 1100px;
+            margin: -80px auto 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: white;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        /* СЕКЦИЯ КАТАЛОГА */
+        .catalog-section {
+            max-width: 1100px;
+            margin: 50px auto 100px;
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.07);
+            border: 1px solid #eee;
+            margin-top: 50px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @media (min-width: 800px) {
+            .product-grid { grid-template-columns: 1.2fr 1fr; }
+        }
+
+        .product-images {
+            padding: 40px;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .main-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            transition: 0.5s;
+        }
+
+        .thumbs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .thumbs img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .thumbs img:hover { border-color: var(--accent-pink); }
+
+        .product-info {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag {
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 300;
+            margin: 20px 0;
+            color: var(--dyson-black);
+        }
+
+        .specs {
+            margin: 25px 0;
+            padding: 0;
+            list-style: none;
+            color: #666;
+            line-height: 2;
+        }
+
+        .specs li::before {
+            content: "— ";
+            color: var(--accent-pink);
+        }
+
+        /* КНОПКИ */
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: var(--dyson-black);
+            color: white;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-pink { background: var(--accent-pink); }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* ФОНОВЫЕ ЭФФЕКТЫ */
+        .floating-circles .circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 143, 163, 0.08);
+            filter: blur(60px);
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-circles">
+        <div class="circle" style="width: 500px; height: 500px; top: -10%; left: -10%;"></div>
+        <div class="circle" style="width: 400px; height: 400px; bottom: -5%; right: -5%; animation-delay: -5s;"></div>
+    </div>
+
+    <header>
+        <h1>Dyson Shop</h1>
+        <div class="subtitle">Искусство заботы в каждой детали</div>
+    </header>
+
+    <div class="container">
+        <div class="card" style="border: 2px solid var(--accent-pink);">
+            <h2 style="color: #d63384;">🌸 8 Марта</h2>
+            <p>Подарки, которые говорят о любви громче слов.</p>
+            <a href="#catalog" class="btn btn-pink">Смотреть магию</a>
+        </div>
+        <div class="card">
+            <h2>🎁 Комбо</h2>
+            <p>Наборы для совершенного образа по специальной цене.</p>
+            <a href="#catalog" class="btn">Выбрать набор</a>
+        </div>
+        <div class="card">
+            <h2>✨ Отдельный выбор</h2>
+            <p>Стайлеры, кроссовки и десерты для вашего вдохновения.</p>
+            <a href="#catalog" class="btn">В каталог</a>
+        </div>
+    </div>
+
+    <section class="catalog-section" id="catalog">
+        
+        <div class="product-grid">
+            <div class="product-images">
+                <img src="https://avatars.mds.yandex.net/get-mpic/15417456/2a00000194e65c82f5ce1e6196b9a964aca7/orig" alt="Dyson" class="main-img" id="mainImage">
+                <div class="thumbs">
+                    <img src="https://avatars.mds.yandex.net/get-mpic/15417456/2a00000194e65c82f5ce1e6196b9a964aca7/orig" onclick="document.getElementById('mainImage').src=this.src">
+                    <img src="https://ir.ozone.ru/s3/multimedia-u/6532665966.jpg" onclick="document.getElementById('mainImage').src=this.src">
+                    <img src="https://ir.ozone.ru/s3/multimedia-1-z/7706366891.jpg" onclick="document.getElementById('mainImage').src=this.src">
+                    <img src="https://avatars.mds.yandex.net/get-mpic/15540374/2a0000019aba54bf8867fffd181eb0171486/orig" onclick="document.getElementById('mainImage').src=this.src">
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="tag">Limited Edition • Ceramic Pink</div>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;">Dyson Airwrap™ Complete Long</h2>
+                <p style="color: #888;">Мультистайлер для разных типов волос в эксклюзивном нежно-розовом исполнении. Создание локонов, волн и гладких укладок без экстремального перегрева.</p>
+                <ul class="specs">
+                    <li>Цифровое управление нагревом</li>
+                    <li>Эффект Коанда для разглаживания</li>
+                    <li>6 насадок в комплекте + чехол</li>
+                    <li>Мощный двигатель V9</li>
+                </ul>
+                <div class="price">132.000 тг</div>
+                <a href="https://wa.me/77051481802?text=Здравствуйте!%20Хочу%20купить%20Dyson%20Airwrap%20Ceramic%20Pink" class="btn btn-pink">Купить</a>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-images">
+                <img src="https://avatars.mds.yandex.net/get-mpic/4262452/2a0000019290a894bef7d7ab7a8513760dcd/orig" alt="Dyson Supersonic" class="main-img">
+            </div>
+            <div class="product-info">
+                <div class="tag">Special Edition • Rose Gold</div>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;">Dyson Supersonic™ HD15</h2>
+                <p style="color: #888;">Профессиональный фен для быстрой сушки волос. Интеллектуальная система контроля температуры защищает естественный блеск волос.</p>
+                <ul class="specs">
+                    <li>Насадка для непослушных волос</li>
+                    <li>Магнитные насадки для укладки</li>
+                    <li>3 режима скорости и 4 режима нагрева</li>
+                    <li>Ионизация для снятия статики</li>
+                </ul>
+                <div class="price">59.900 тг</div>
+                <a href="https://wa.me/77051481802?text=Здравствуйте!%20Хочу%20купить%20Dyson%20Supersonic%20HD15" class="btn btn-pink">Купить</a>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-images">
+                <img src="https://avatars.mds.yandex.net/get-mpic/18412261/2a0000019b1248f27f6ec8faf8e3de19ef8f/orig" alt="Dyson Airstrait" class="main-img">
+            </div>
+            <div class="product-info">
+                <div class="tag">New Arrival • Bright Nickel</div>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;">Dyson Airstrait™ Straightener</h2>
+                <p style="color: #888;">Новое поколение выпрямителей: сушка и выпрямление одновременно с помощью мощного потока воздуха. Без горячих пластин.</p>
+                <ul class="specs">
+                    <li>Укладка из мокрого состояния в сухое</li>
+                    <li>Сохранение прочности и блеска волос</li>
+                    <li>Цветной LCD-дисплей</li>
+                    <li>Режим автоматической паузы</li>
+                </ul>
+                <div class="price">59.900 тг</div>
+                <a href="https://wa.me/77051481802?text=Здравствуйте!%20Хочу%20купить%20Dyson%20Airstrait" class="btn btn-pink">Купить</a>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-images">
+                <img src="https://www.dparadise.ru/wa-data/public/shop/products/43/72/187243/images/140035/140035.970.jpeg" alt="Dyson Corrale" class="main-img">
+            </div>
+            <div class="product-info">
+                <div class="tag">Professional • Fuchsia/Nickel</div>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;">Dyson Corrale™ Straightener</h2>
+                <p style="color: #888;">Единственный выпрямитель с гибкими пластинами, которые меняют форму, охватывая пряди волос. Идеальная укладка при меньшем нагреве.</p>
+                <ul class="specs">
+                    <li>Гибкие медные пластины</li>
+                    <li>До 30 минут работы без провода</li>
+                    <li>Интеллектуальный контроль нагрева</li>
+                    <li>OLED-дисплей с уровнем заряда</li>
+                </ul>
+                <div class="price">69.900 тг</div>
+                <a href="https://wa.me/77051481802?text=Здравствуйте!%20Хочу%20купить%20Dyson%20Corrale" class="btn btn-pink">Купить</a>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-images">
+                <img src="https://ir.ozone.ru/s3/multimedia-1-c/7664018484.jpg" alt="Dyson Supersonic Nural" class="main-img">
+            </div>
+            <div class="product-info">
+                <div class="tag">Smart Tech • Vinca Blue</div>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;">Dyson Supersonic Nural™</h2>
+                <p style="color: #888;">Самый умный фен Dyson. Встроенные датчики автоматически снижают температуру при приближении к коже головы, защищая её здоровье.</p>
+                <ul class="specs">
+                    <li>Режим защиты кожи головы</li>
+                    <li>Распознавание насадок</li>
+                    <li>Подсветка капсулы с температурой</li>
+                    <li>Датчик автопаузы при движении</li>
+                </ul>
+                <div class="price">69.900 тг</div>
+                <a href="https://wa.me/77051481802?text=Здравствуйте!%20Хочу%20купить%20Dyson%20Supersonic%20Nural" class="btn btn-pink">Купить</a>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-images">
+                <img src="https://ir-3.ozone.ru/s3/multimedia-1-g/w1200/7457238520.jpg" alt="Dyson V15" class="main-img">
+            </div>
+            <div class="product-info">
+                <div class="tag">Home Care • Yellow/Nickel</div>
+                <h2 style="font-size: 2.5rem; margin: 10px 0;">Dyson V15 Detect™</h2>
+                <p style="color: #888;">Мощный беспроводной пылесос с лазерным лучом, который делает невидимую пыль на твердом полу видимой. Чистота, которую можно доказать.</p>
+                <ul class="specs">
+                    <li>Лазерная подсветка пыли</li>
+                    <li>Пьезо-датчик контроля загрязнений</li>
+                    <li>ЖК-экран с отчетом о уборке</li>
+                    <li>До 60 минут работы</li>
+                </ul>
+                <div class="price">69.900 тг</div>
+                <a href="https://wa.me/77051481802?text=Здравствуйте!%20Хочу%20купить%20Dyson%20V15%20Detect" class="btn btn-pink">Купить</a>
+            </div>
+        </div>
+
+    </section>
+
+    <footer style="text-align: center; padding: 50px 0; opacity: 0.5; font-weight: 300;">
+        Сделано с вдохновением для Dyson Shop • 2026
+    </footer>
+
+</body>
+</html>
